@@ -14,14 +14,17 @@ paper BTC it holds.
    The practice window (1–4 Dec 2026) was a BTC sell-off in USD terms in
    which the altcoins fell less than BTC, so alt/BTC rose about 7–10% over
    72 hours; buying the basket at the start captures that drift, while
-   spreading across three assets keeps the worst drawdown (2.4% on the
+   spreading across three assets keeps the worst drawdown (1.9% on the
    practice window) well below any single asset's (RAY alone: 4.7%).
    ETH gets the largest weight because on the practice window it had the
    best risk-adjusted return of the three (final 1.089 BTC, drawdown 1.8%).
 2. **Pyramid once per asset.** When an asset's slow momentum — log close
-   minus its 48-candle EMA — exceeds +1.0% and that asset is under 60% of
+   minus its 48-candle EMA — exceeds +0.5% and that asset is under 60% of
    total holdings, the bot buys another 20%. This adds exposure only while
-   the trend is already paying, never on a falling asset.
+   the trend is already paying, never on a falling asset. The threshold was
+   +1.0% in the first version; lowering it to +0.5% raised the practice
+   score from 1.0594 to 1.0623 and cut the worst drawdown from 2.44% to
+   1.90%, with the reversed-window (crash) replay unchanged at 0.90.
 3. **Re-entry.** After an exit, if slow momentum exceeds +2.5% the bot
    buys 20% again, so a second leg of a rally is not missed.
 
@@ -54,12 +57,15 @@ runs give identical decisions.
 
 ## Practice-window result (kit grade-local, dev data 1–4 Dec 2026)
 
-- Score: **1.0594 BTC** (final BTC × (1 − worst drawdown))
-- Final BTC: **1.0859**
-- Worst drawdown: **2.44%**
-- Trades: **4** (ETH 1, SOL 1, RAY 2), 0 of 864 decisions rejected
+- Score: **1.0623 BTC** (final BTC × (1 − worst drawdown))
+- Final BTC: **1.0829**
+- Worst drawdown: **1.90%**
+- Trades: **4** (ETH 2, SOL 1, RAY 1), 0 of 864 decisions rejected
 - Fees paid: 0.00626 BTC
 - Deterministic: the kit's L1 regrade reproduced the run byte for byte.
+
+(First version, pyramid threshold +1.0%: score 1.0594, final 1.0859,
+drawdown 2.44%, trades ETH 1, SOL 1, RAY 2.)
 
 For comparison on the same window: buy-and-hold ETH 100% scored 1.0689
 (final 1.0886, drawdown 1.81%), buy-and-hold diversified 33/33/33 scored

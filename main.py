@@ -19,7 +19,7 @@ Strategy (see STRATEGY.md for the full reasoning):
   - Start diversified and ETH-tilted: buy ETH 40%, SOL 20%, RAY 20% of total
     holdings on the first step (80% invested, 20% cash reserve).
   - Pyramid once per asset: +20% when slow momentum (log close vs EMA48)
-    exceeds +1.0%, while exposure stays under 60%.
+    exceeds +0.5%, while exposure stays under 60%.
   - Trailing stop: sell 100% if the close falls 5% below the peak since entry.
   - Equity stop: sell 100% if equity falls 6% below its local peak (the peak
     resets to equity whenever the bot is flat in cash, so one dip can never
@@ -40,7 +40,7 @@ ASSETS = ("ETH", "SOL", "RAY")
 
 INIT_PCT = {"ETH": 40, "SOL": 20, "RAY": 20}
 ADD_PCT = 20
-ADD_THR = 0.01        # slow momentum above which to pyramid once per asset
+ADD_THR = 0.005       # slow momentum above which to pyramid once per asset
 REENTER_THR = 0.025   # slow momentum above which to re-enter after an exit
 TRAIL = 0.05          # trailing stop, fraction below peak since entry
 STOP_DD = 0.06        # equity stop, fraction below local peak
